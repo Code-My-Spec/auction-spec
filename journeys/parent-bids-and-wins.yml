@@ -9,7 +9,7 @@ stages:
     done_when: "They register with their full name, phone and email, confirm from the mailed link, and land on the item they had asked for, which now says Add a card to bid"
   - id: puts-a-card-on-file
     name: Puts a card on file
-    done_when: "Add a card asks for Name on card, Card number, Expiry and Security code; a card number the processor does not know is refused with Your card was declined.; with 4242 4242 4242 4242 they are told Card saved and the item's page says Card ending 4242 and offers Place bid"
+    done_when: "Add a card shows Square's card fields; the card 4000 0000 0000 0002 is refused with Your card was declined.; with 4111 1111 1111 1111 they are told Card saved and the item's page says Card ending 1111 and offers Place bid"
   - id: places-a-bid
     name: Places a bid
     done_when: "A bid of 30 is refused with Your bid must be at least $40; a bid of 40 says Bid placed and the item shows Current bid: $40 and You are winning; My bids lists the item with $40 and Winning"
@@ -18,7 +18,7 @@ stages:
     done_when: "A second bidder bids 45; without reloading, the parent's open item page shows Current bid: $45 and tells them You have been outbid on Weekend at the lake; a bid of 46 is refused with Your bid must be at least $50; My bids says Outbid"
   - id: bids-again-and-wins
     name: Bids again and wins
-    done_when: "They bid 50 and are winning; the organiser closes the auction; the parent's item page says Bidding has closed and You won at $50; My bids lists the item as Won, $50, Paid, and the processor has charged their card $50 once"
+    done_when: "They bid 50 and are winning; the organiser closes the auction; the parent's item page says Bidding has closed and You won at $50; My bids lists the item as Won, $50, Paid, and Square has charged their card $50 once"
   - id: collects-the-item
     name: Collects the item
     done_when: "The organiser finds the parent on the winners list and marks the item handed over; the parent's My bids says Collected"

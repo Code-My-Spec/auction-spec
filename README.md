@@ -31,8 +31,8 @@ An app conforms when every test passes against it.
   runs again and again, journeys side by side, against one database that is
   never reset.
 - A vendor is someone the organiser invited to that auction.
-- A bidder puts a card on file before their first bid. When the organiser
-  closes bidding, each winner's card is charged the winning bid.
+- A bidder puts a card on file, with Square, before their first bid. When the
+  organiser closes bidding, each winner's card is charged the winning bid.
 - A new highest bid reaches every open page of that item without a reload.
 
 ## What an app must do to be tested
@@ -42,19 +42,19 @@ An app conforms when every test passes against it.
    address bar earlier in the journey.
 2. **Send its mail by SMTP** to `127.0.0.1:2525` (`SMTP_PORT` moves it), with
    no TLS and no login. The suite's catcher listens there.
-3. **Take cards through the suite's card processor** at `PAYMENTS_URL`
-   (default `http://127.0.0.1:2527`), which stands in for Stripe or Square:
-   - `POST /cards` `{name, number, expiry, code}` answers `{card, last4}`,
-     or 402 `{error: "Your card was declined."}`.
-   - `POST /charges` `{card, amount_cents, reference}` answers
-     `{charge, status: "paid"}`, or 402 `{status: "declined"}`. The same
-     `reference` is never charged twice.
-   - `4242 4242 4242 4242` saves and pays. `4000 0000 0000 0341` saves and
-     is declined when charged. Any other number is declined when saved.
-   - `GET /charges?card=<card>` is the suite's own: what was charged.
-   The app's own form takes the card's number and passes it on. A real
-   deployment swaps this for its processor's hosted fields; the journeys do
-   not change.
+3. **Take cards through Square**, as a real deployment does: the card's
+   fields are Square's Web Payments SDK in the page, which hands the app a
+   token; the app keeps the card on a Square customer and charges it through
+   Square's API when bidding closes. The app reads where Square is from its
+   settings, `SQUARE_WEB_SDK_URL` and `SQUARE_API_URL`, and the suite points
+   both at a stand-in of its own that answers with calls recorded from
+   Square's sandbox, so a walk needs no network and no Square account. The
+   same tests pass against the sandbox itself.
+
+   Not recorded yet: the calls, the card numbers that save, pay and decline,
+   and the names of Square's card fields are pinned when they are. Until
+   then the card numbers in the journeys are Square's documented sandbox
+   values, from memory.
 4. **Be findable the way a person finds things**: fields by their accessible
    name, buttons and links by their words, headings by their level, dialogs
    and tables by their role, the rest by visible text. No CSS classes, ids or
