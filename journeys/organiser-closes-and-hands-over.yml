@@ -1,0 +1,18 @@
+slug: organiser-closes-and-hands-over
+title: "The organiser watches the bids come in, closes the auction, sees who paid, chases a declined card and hands the items over"
+stages:
+  - id: watches-the-bids
+    name: Watches the bids
+    done_when: "With three items up, one bid on by a bidder with a good card, one by a bidder whose card (4000 0000 0000 0341) will be declined and one by nobody, the organiser's Bids page lists each item with its highest bid and that bidder's name, or No bids; a new bid shows there without reloading"
+  - id: closes-the-auction
+    name: Closes the auction
+    done_when: "Close bidding now asks Close bidding for everyone?; confirming says Bidding closed; every page of the auction says Bidding has closed, and a bidder's late bid is refused with Bidding has closed"
+  - id: sees-who-paid
+    name: Sees who won and who paid
+    done_when: "Winners lists each item with its winner's full name, email, phone and amount, and Paid, Not paid or No bids; it says Total raised with the sum of what was paid; nobody but the organiser can open it"
+  - id: chases-a-declined-card
+    name: Chases a declined card
+    done_when: "The winner whose card was declined sees Payment failed on My bids and a link to change their card; after they save 4242 4242 4242 4242 and press Pay now, My bids says Paid, the organiser's Winners says Paid, and Total raised has gone up by that amount"
+  - id: hands-over-the-items
+    name: Hands over the items
+    done_when: "Mark handed over on a paid item asks Hand this item over?; confirming shows Handed over beside it; an unpaid item offers no Mark handed over"

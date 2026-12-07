@@ -1,0 +1,18 @@
+slug: vendor-joins-the-auction
+title: "A local business is invited, describes itself, and is advertised beside the item it gave"
+stages:
+  - id: organiser-invites-the-vendor
+    name: The organiser invites the vendor
+    done_when: "From the auction's Vendors page the organiser invites an email, is told Invitation sent, and it is listed as pending; the invited person's mail has the subject You're invited to St Brigid Fun Fair"
+  - id: vendor-accepts
+    name: The vendor accepts
+    done_when: "The mailed invitation says To: their email; Accept invitation signs them in on their business page, which says Tell bidders about your business. and lists no items; opening the invitation again says This invitation has already been accepted."
+  - id: vendor-describes-the-business
+    name: The vendor describes the business
+    done_when: "Edit profile asks for Business name, Description, Website, Phone and Logo; saving with no name says is required; saved as Larkspur Bakery with a description, a website, a phone and a logo they are told Profile saved and their business page shows all five"
+  - id: organiser-names-the-donor
+    name: The organiser names the donor
+    done_when: "Adding an item, the organiser picks Larkspur Bakery under Donated by; the item's page says Graciously donated by: Larkspur Bakery with its logo, linking to the business's public page, which shows the name, description, website, phone and the item; the auction's Sponsors page lists Larkspur Bakery by logo and name"
+  - id: vendor-sees-their-items
+    name: The vendor sees their items
+    done_when: "The vendor's business page lists the item with Starting bid: $25; they see no Add item or Vendors, and opening the address of either tells them You don't have access to that page."
