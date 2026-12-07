@@ -36,6 +36,25 @@ export function startsAfter(journey: string, id: string): Start | undefined {
   return JSON.parse(execFileSync(command, [journey, stage, id], { encoding: 'utf8' }));
 }
 
+/**
+ * The organiser: the app is told this email is its organiser's
+ * (ORGANISER_EMAIL), and the suite signs up and in as them.
+ */
+export const organiser = {
+  name: 'Olive Organiser',
+  phone: '555-0100',
+  email: process.env.ORGANISER_EMAIL ?? 'organiser@auction-spec.example',
+};
+
+/**
+ * Waits until the page has stopped loading. A page may be shown before it is
+ * ready to be typed into, and what is typed before then can be lost: a
+ * person would see it go and type again; a walk waits instead.
+ */
+export async function settled(page: { waitForLoadState(state: 'networkidle'): Promise<void> }) {
+  await page.waitForLoadState('networkidle');
+}
+
 export type Mail = { to: string[]; subject: string; text: string };
 
 /** All the mail `address` has received, oldest first. */

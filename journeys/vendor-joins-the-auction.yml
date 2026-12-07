@@ -3,16 +3,16 @@ title: "A local business is invited, describes itself, and is advertised beside 
 stages:
   - id: organiser-invites-the-vendor
     name: The organiser invites the vendor
-    done_when: "From the auction's Vendors page the organiser invites an email, is told Invitation sent, and it is listed as pending; the invited person's mail has the subject You're invited to St Brigid Fun Fair"
+    done_when: "From Invite vendor the organiser sends an invitation to an email and is told Invitation sent to that email; the mail it gets has the subject You're invited to the fun fair auction"
   - id: vendor-accepts
     name: The vendor accepts
-    done_when: "The mailed invitation says To: their email and asks for their full name and phone; Accept invitation signs them in on their business page, which says Tell bidders about your business. and lists no items; opening the invitation again says This invitation has already been accepted."
+    done_when: "The mailed link welcomes them by their email and asks for Full name, Phone and Password; Set password signs them in, saying Welcome! Your vendor account is ready., with My business in the top bar; opening the link again says Invitation link is invalid or it has expired."
   - id: vendor-describes-the-business
     name: The vendor describes the business
-    done_when: "Edit profile asks for Business name, Description, Website, Phone and Logo; saving with no name says is required; saved as Larkspur Bakery with a description, a website, a phone and a logo they are told Profile saved and their business page shows all five"
+    done_when: "My business is headed Your business and offers Edit profile, which asks for Business name, Short description, Website, Phone and Logo (jpg or png, up to 5 MB); the name must be filled in; saved with all five they are told Profile saved, and My business is headed with the name and shows the logo, description, website and phone"
   - id: organiser-names-the-donor
     name: The organiser names the donor
-    done_when: "Adding an item, the organiser picks Larkspur Bakery under Donated by; the item's page says Graciously donated by: Larkspur Bakery with its logo, linking to the business's public page, which shows the name, description, website, phone and the item; the auction's Sponsors page lists Larkspur Bakery by logo and name"
+    done_when: "Putting up an item, the organiser picks the business under Donor business; the item's page says Donated by the business's name, linking to its public page, which is headed with the name and lists the item under Items they gave; Sponsors, in the top bar, lists the business"
   - id: vendor-sees-their-items
     name: The vendor sees their items
-    done_when: "My business, in the top bar, shows their profile and lists the item with Starting bid: $25; they see no Add item or Vendors, and opening the address of either tells them You don't have access to that page."
+    done_when: "My business lists the item under Items given in your name with Current bid: $25; the vendor sees no Put up an item or Invite vendor; the address of the item form tells them Only administrators can access that page. and the address of the invitation form Only the organiser can invite vendors"

@@ -4,8 +4,10 @@ import { defineConfig } from '@playwright/test';
 // catcher itself; the app must already be sending its mail there.
 export default defineConfig({
   testDir: 'tests',
-  fullyParallel: false, // stages of one journey run in order; journeys run side by side
-  workers: process.env.CI ? 4 : undefined,
+  fullyParallel: false,
+  // One journey at a time: the app has one auction, and a journey that
+  // closes its bidding closes it for every other.
+  workers: 1,
   timeout: 60_000,
   expect: { timeout: 5_000 },
   reporter: [['list']],
