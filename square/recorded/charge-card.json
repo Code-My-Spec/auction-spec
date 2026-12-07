@@ -1,0 +1,84 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/payments",
+    "version": "2025-10-16",
+    "body": {
+      "idempotency_key": "4e96e274-60ea-4c73-a178-404c6138906f",
+      "source_id": "ccof:CA4SEHLvIpp2nJe00XkqzaqaWNwoAg",
+      "customer_id": "M8WJZC23AMT7HD4ZNF6NWY9E00",
+      "location_id": "LY25Y8E8P10GT",
+      "amount_money": {
+        "amount": 5000,
+        "currency": "USD"
+      },
+      "autocomplete": true,
+      "reference_id": "item-1",
+      "note": "Fun fair auction: Weekend at the lake"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "payment": {
+        "id": "w7m6MwarjcvUGmh0T6P1QtLof1UZY",
+        "created_at": "2026-12-07T23:18:04.600Z",
+        "updated_at": "2026-12-07T23:18:04.831Z",
+        "amount_money": {
+          "amount": 5000,
+          "currency": "USD"
+        },
+        "status": "COMPLETED",
+        "delay_duration": "PT168H",
+        "source_type": "CARD",
+        "card_details": {
+          "status": "CAPTURED",
+          "card": {
+            "card_brand": "VISA",
+            "last_4": "5858",
+            "exp_month": 12,
+            "exp_year": 2028,
+            "fingerprint": "sq-1-zrEYjlVwBfzsWeRYFE6VxwJr_9_IRe2BbXLruc6CxN3RXDOG6CidDJoCHlppHebLiQ",
+            "card_type": "CREDIT",
+            "prepaid_type": "NOT_PREPAID",
+            "bin": "453275"
+          },
+          "entry_method": "ON_FILE",
+          "cvv_status": "CVV_NOT_CHECKED",
+          "avs_status": "AVS_ACCEPTED",
+          "statement_description": "SQ *DEFAULT TEST ACCOUNT",
+          "card_payment_timeline": {
+            "authorized_at": "2026-12-07T23:18:04.729Z",
+            "captured_at": "2026-12-07T23:18:04.831Z"
+          }
+        },
+        "location_id": "LY25Y8E8P10GT",
+        "order_id": "2Dy2gkQr4qF7JlgrjskIyzhbcc4F",
+        "reference_id": "item-1",
+        "risk_evaluation": {
+          "created_at": "2026-12-07T23:18:04.729Z",
+          "risk_level": "NORMAL"
+        },
+        "note": "Fun fair auction: Weekend at the lake",
+        "customer_id": "M8WJZC23AMT7HD4ZNF6NWY9E00",
+        "total_money": {
+          "amount": 5000,
+          "currency": "USD"
+        },
+        "approved_money": {
+          "amount": 5000,
+          "currency": "USD"
+        },
+        "receipt_number": "w7m6",
+        "receipt_url": "https://squareupsandbox.com/receipt/preview/w7m6MwarjcvUGmh0T6P1QtLof1UZY",
+        "delay_action": "CANCEL",
+        "delayed_until": "2026-12-14T23:18:04.600Z",
+        "application_details": {
+          "square_product": "ECOMMERCE_API",
+          "application_id": "sandbox-sq0idb-JaBvSX178I0t2_Uab2-wkA"
+        },
+        "version_token": "T83EIBuBDkRNOhMky8zKnafhPsw8M0zQwdjOiYa6ovR6o"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/customers",
+    "version": "2025-10-16",
+    "body": {
+      "idempotency_key": "9ec7bb6d-3d9d-43f3-892d-ef9b11f25fcf",
+      "given_name": "Pat",
+      "family_name": "Parent",
+      "email_address": "parent@auction-spec.example",
+      "phone_number": "+12065550103",
+      "reference_id": "user-1"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "customer": {
+        "id": "M8WJZC23AMT7HD4ZNF6NWY9E00",
+        "created_at": "2026-12-07T23:18:03.405Z",
+        "updated_at": "2026-12-07T23:18:03Z",
+        "given_name": "Pat",
+        "family_name": "Parent",
+        "email_address": "parent@auction-spec.example",
+        "phone_number": "+12065550103",
+        "reference_id": "user-1",
+        "preferences": {
+          "email_unsubscribed": false
+        },
+        "creation_source": "THIRD_PARTY",
+        "version": 0
+      }
+    }
+  }
+}

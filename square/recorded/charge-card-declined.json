@@ -1,0 +1,88 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/payments",
+    "version": "2025-10-16",
+    "body": {
+      "idempotency_key": "60339ebf-4616-497e-8da6-3f60adca2e8e",
+      "source_id": "ccof:customer-card-id-declined",
+      "customer_id": "M8WJZC23AMT7HD4ZNF6NWY9E00",
+      "location_id": "LY25Y8E8P10GT",
+      "amount_money": {
+        "amount": 5000,
+        "currency": "USD"
+      },
+      "autocomplete": true,
+      "reference_id": "item-1",
+      "note": "Fun fair auction: Weekend at the lake"
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "errors": [
+        {
+          "code": "GENERIC_DECLINE",
+          "detail": "Authorization error: 'GENERIC_DECLINE'",
+          "category": "PAYMENT_METHOD_ERROR"
+        }
+      ],
+      "payment": {
+        "id": "OwxYpe2m6LQbNCHh4xldbBI8eNLZY",
+        "created_at": "2026-12-07T23:18:05.277Z",
+        "updated_at": "2026-12-07T23:18:05.399Z",
+        "amount_money": {
+          "amount": 5000,
+          "currency": "USD"
+        },
+        "status": "FAILED",
+        "delay_duration": "PT168H",
+        "source_type": "CARD",
+        "card_details": {
+          "status": "FAILED",
+          "card": {
+            "card_brand": "VISA",
+            "last_4": "0002",
+            "exp_month": 1,
+            "exp_year": 2028,
+            "fingerprint": "sq-1-IX5ssflbOX5ZHvDxKUMUmvLVbHOG83QBEzXuEDKMxmiivmi834rfF08XsAylcpH0ag",
+            "card_type": "CREDIT",
+            "prepaid_type": "NOT_PREPAID",
+            "bin": "400000"
+          },
+          "entry_method": "ON_FILE",
+          "errors": [
+            {
+              "code": "GENERIC_DECLINE",
+              "detail": "Authorization error: 'GENERIC_DECLINE'",
+              "category": "PAYMENT_METHOD_ERROR"
+            }
+          ],
+          "card_payment_timeline": {
+            "authorized_at": "2026-12-07T23:18:05.399Z"
+          }
+        },
+        "location_id": "LY25Y8E8P10GT",
+        "order_id": "mfiDRxytabXE7ndgAM8dPh3DDi4F",
+        "reference_id": "item-1",
+        "note": "Fun fair auction: Weekend at the lake",
+        "customer_id": "M8WJZC23AMT7HD4ZNF6NWY9E00",
+        "total_money": {
+          "amount": 5000,
+          "currency": "USD"
+        },
+        "approved_money": {
+          "amount": 0,
+          "currency": "USD"
+        },
+        "delay_action": "CANCEL",
+        "delayed_until": "2026-12-14T23:18:05.277Z",
+        "application_details": {
+          "square_product": "ECOMMERCE_API",
+          "application_id": "sandbox-sq0idb-JaBvSX178I0t2_Uab2-wkA"
+        },
+        "version_token": "dpnBAoVcHPiziaiNb3Ae0UpP5lAuOlGJ3B7DbWLp5ed6o"
+      }
+    }
+  }
+}

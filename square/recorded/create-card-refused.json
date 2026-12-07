@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v2/cards",
+    "version": "2025-10-16",
+    "body": {
+      "idempotency_key": "fdf81fc1-4d5e-4e3d-914b-7a48cdd84133",
+      "source_id": "cnon:card-nonce-declined",
+      "card": {
+        "customer_id": "M8WJZC23AMT7HD4ZNF6NWY9E00"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "body": {
+      "errors": [
+        {
+          "category": "INVALID_REQUEST_ERROR",
+          "code": "INVALID_CARD_DATA",
+          "detail": "Invalid card data.",
+          "field": "source_id"
+        }
+      ]
+    }
+  }
+}

@@ -27,9 +27,13 @@ Ruled in, not yet written, because the first app does not do them:
 - **Many auctions.** The first app has one, wired in. Until this lands,
   journeys run one at a time: closing bidding closes it for everyone.
 - **Card on file.** A card before the first bid, charged at close, through
-  Square, with the suite replaying calls recorded from Square's sandbox. The
-  first app instead sends winners to a Square payment link. Paying, a
-  declined card and handing over the item wait on this.
+  Square. The first app instead sends winners to a Square payment link.
+  Paying, a declined card and handing over the item wait on this. Square's
+  side is ready: `square/recorded/` holds the calls as Square's sandbox
+  answered them (keep a card, a card refused, a charge, a charge declined),
+  and the suite runs `square/replay.mjs`, which answers them again and serves
+  a stand-in for Square's card form. An app will be pointed at it with
+  `SQUARE_API_URL` and `SQUARE_WEB_SDK_URL`.
 
 ## What an app must do to be tested
 

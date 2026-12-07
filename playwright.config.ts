@@ -15,9 +15,16 @@ export default defineConfig({
     baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:4100',
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: 'node mail.mjs',
-    url: `http://127.0.0.1:${process.env.MAIL_HTTP_PORT ?? 2526}/mail`,
-    reuseExistingServer: true,
-  },
+  webServer: [
+    {
+      command: 'node mail.mjs',
+      url: `http://127.0.0.1:${process.env.MAIL_HTTP_PORT ?? 2526}/mail`,
+      reuseExistingServer: true,
+    },
+    {
+      command: 'node square/replay.mjs',
+      url: `http://127.0.0.1:${process.env.SQUARE_REPLAY_PORT ?? 2527}/calls`,
+      reuseExistingServer: true,
+    },
+  ],
 });
