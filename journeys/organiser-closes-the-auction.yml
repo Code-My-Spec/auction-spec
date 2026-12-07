@@ -1,12 +1,12 @@
 slug: organiser-closes-the-auction
-title: "The organiser closes bidding and sees who won what"
+title: "The organiser sets when bidding closes; when the time comes each item is won by its highest bidder, and the organiser sees who won what"
 stages:
   - id: bids-come-in
     name: Bids come in
     done_when: "With bidding open and two items up, one bid on at $60 and one not at all, the organiser's Winners page says The fair is still open."
-  - id: closes-bidding
-    name: Closes bidding
-    done_when: "The organiser sets the closing time to one that has passed and is told Closing time set; the start page says Bidding closed and shows the first item as Won by its bidder's email for $60 and the second as No bids; a bidder's late bid is refused with Bidding has closed"
+  - id: bidding-closes-on-time
+    name: Bidding closes on time
+    done_when: "The organiser sets the closing time to the coming minute and is told Closing time set; when that minute comes, without reloading, the page stops counting down and says Bidding closed; a bid made a moment later from a page opened before is refused with Bidding has closed; the first item is Won by its bidder's email for $60, on the start page and on its own, and the second says No bids"
   - id: sees-the-winners
     name: Sees the winners
     done_when: "Winners lists the first item with its winner's full name, email, phone, $60 and not paid, the second with No bids, and says Total raised; anyone else opening its address is sent to the start page saying Only the organiser can see the winners"

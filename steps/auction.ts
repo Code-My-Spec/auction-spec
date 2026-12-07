@@ -25,6 +25,25 @@ export const opensBidding = (page: Page) => setsTheClosingTime(page, `${new Date
 /** Closes bidding: a closing time that has passed. */
 export const closesBidding = (page: Page) => setsTheClosingTime(page, '2020-06-01T20:00');
 
+/**
+ * Sets bidding to close at the coming minute (the one after, if that is under
+ * 15 seconds off). Answers the moment it closes.
+ */
+export async function setsBiddingToCloseSoon(page: Page): Promise<Date> {
+  const at = new Date(Date.now() + 15_000);
+  at.setSeconds(0, 0);
+  at.setMinutes(at.getMinutes() + 1);
+  const two = (n: number) => String(n).padStart(2, '0');
+  await setsTheClosingTime(page, `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}T${two(at.getHours())}:${two(at.getMinutes())}`);
+  return at;
+}
+
+/** Watching, without reloading, the page says Bidding closed when `at` comes. */
+export async function seesBiddingClose(page: Page, at: Date) {
+  await expect(page.locator('#closing')).toContainText(/left/);
+  await expect(page.locator('#closing')).toContainText('Bidding closed', { timeout: at.getTime() - Date.now() + 10_000 });
+}
+
 /** On the item form: fills it in, with a photo unless told otherwise, and puts it up. */
 export async function fillsInTheItem(page: Page, item: Item, { photo = true } = {}) {
   await settled(page);

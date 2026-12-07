@@ -14,7 +14,7 @@ Phoenix LiveView), in its own words. It passes all 18 stages.
 | `organiser-puts-up-an-item` | signs in, sets the closing time, puts up an item, the auction is public, only organisers put up items |
 | `vendor-joins-the-auction` | invited, accepts, describes the business, named as an item's donor, sees their items |
 | `parent-bids-and-wins` | finds an item, signs up, bids, is outbid while watching, bids again and wins |
-| `organiser-closes-the-auction` | bids come in, closes bidding, sees the winners |
+| `organiser-closes-the-auction` | bids come in, bidding closes on time, sees the winners |
 
 `journeys/<slug>.yml` says, per stage, what is true when it is done.
 `tests/<slug>.spec.ts` has one test per stage, in order. `steps/` holds what

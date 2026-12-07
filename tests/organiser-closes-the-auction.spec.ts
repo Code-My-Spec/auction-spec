@@ -1,4 +1,5 @@
-// The organiser closes bidding and sees who won what.
+// The organiser sets when bidding closes; when the time comes each item is won
+// by its highest bidder, and the organiser sees who won what.
 //
 // One test per stage of journeys/organiser-closes-the-auction.yml, in its order.
 import { expect, test, type Page } from '@playwright/test';
@@ -40,17 +41,24 @@ test('bids-come-in', async () => {
   await accounts.sees(page, 'The fair is still open.');
 });
 
-test('closes-bidding', async () => {
-  await auction.closesBidding(page);
-  await expect(page.locator('#closing')).toContainText('Bidding closed');
-  await expect(auction.card(page, wanted.title)).toContainText(`Won by ${bidder.email} for $60`);
-  await expect(auction.card(page, unwanted.title)).toContainText('No bids');
-  // Too late.
+test('bidding-closes-on-time', async () => {
+  test.setTimeout(120_000);
+  const at = await auction.setsBiddingToCloseSoon(page);
+  // A bidder has an item open, its bid form ready, as the time runs out.
   await auction.opensTheItem(theirs, unwanted.title);
-  await accounts.sees(theirs, 'Bidding has closed');
-  await theirs.getByText('Bid form').click();
+  await expect(theirs.getByRole('button', { name: 'Place bid' })).toBeVisible();
+  // No reload: the organiser watches it close.
+  await auction.seesBiddingClose(page, at);
+  // Too late, by a moment.
   await auction.bids(theirs, 5);
   await expect(theirs.getByRole('alert').filter({ hasText: 'Bidding has closed' })).toBeVisible();
+  // The highest bid at that moment won.
+  await page.goto('/');
+  await expect(auction.card(page, wanted.title)).toContainText(`Won by ${bidder.email} for $60`);
+  await expect(auction.card(page, unwanted.title)).toContainText('No bids');
+  await auction.opensTheItem(theirs, wanted.title);
+  await accounts.sees(theirs, 'Bidding has closed');
+  await accounts.told(theirs, `Won by ${bidder.email} for $60`);
 });
 
 test('sees-the-winners', async () => {
