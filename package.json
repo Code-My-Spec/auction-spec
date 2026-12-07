@@ -1,0 +1,11 @@
+{
+  "name": "auction-spec",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "mailparser": "^3.7.0",
+    "smtp-server": "^3.13.0"
+  }
+}

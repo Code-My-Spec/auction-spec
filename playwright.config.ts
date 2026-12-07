@@ -1,0 +1,21 @@
+import { defineConfig } from '@playwright/test';
+
+// The app under test is wherever BASE_URL says. The suite stands up the mail
+// catcher itself; the app must already be sending its mail there.
+export default defineConfig({
+  testDir: 'tests',
+  fullyParallel: false, // stages of one journey run in order; journeys run side by side
+  workers: process.env.CI ? 4 : undefined,
+  timeout: 60_000,
+  expect: { timeout: 5_000 },
+  reporter: [['list']],
+  use: {
+    baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:4100',
+    trace: 'retain-on-failure',
+  },
+  webServer: {
+    command: 'node mail.mjs',
+    url: `http://127.0.0.1:${process.env.MAIL_HTTP_PORT ?? 2526}/mail`,
+    reuseExistingServer: true,
+  },
+});

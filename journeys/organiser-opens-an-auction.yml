@@ -9,7 +9,7 @@ stages:
     done_when: "Start an auction asks for a name and a closing date and time; saving with no name says is required; saved as St Brigid Fun Fair they are told Auction created and land on its page, headed St Brigid Fun Fair, which says No items yet. and shows when bidding closes"
   - id: adds-an-item
     name: Adds an item
-    done_when: "Add item asks for Title, Description, Photo, Starting bid, Minimum raise and Value; a starting bid of 0 is refused with must be at least $1; saved as Weekend at the lake with a photo, a starting bid of 40, a raise of 5 and a value of 300, they are told Item added and land on the item's page, which shows the photo, Starting bid: $40, Value: $300 and No bids yet."
+    done_when: "Add item asks for Title, Description, Photo, Starting bid, Minimum raise, Value and Donated by; a starting bid of 0 is refused with must be at least $1; saved as Weekend at the lake with a photo, a starting bid of 40, a raise of 5 and a value of 300, they are told Item added and land on the item's page, which shows the photo, Starting bid: $40, Value: $300 and No bids yet."
   - id: the-auction-is-public
     name: The auction is public
     done_when: "Someone not signed in opens the auction's address and sees its name, when bidding closes and the item with its photo and $40; the item's page shows the same, and where the bid form would be says Log in or register to bid"
