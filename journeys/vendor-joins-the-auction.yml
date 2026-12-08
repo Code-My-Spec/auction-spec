@@ -3,7 +3,7 @@ title: "A local business is invited, describes itself, and is advertised beside 
 stages:
   - id: organiser-invites-the-vendor
     name: The organiser invites the vendor
-    done_when: "From Invite vendor the organiser sends an invitation to an email and is told Invitation sent to that email; the mail it gets has the subject You're invited to the fun fair auction"
+    done_when: "From Invite vendor on their auction's page the organiser sends an invitation to an email and is told Invitation sent to that email; the mail it gets has the subject You're invited to and the auction's name"
   - id: vendor-accepts
     name: The vendor accepts
     done_when: "The mailed link welcomes them by their email and asks for Full name, Phone and Password; Set password signs them in, saying Welcome! Your vendor account is ready., with My business in the top bar; opening the link again says Invitation link is invalid or it has expired."
@@ -12,7 +12,7 @@ stages:
     done_when: "My business is headed Your business and offers Edit profile, which asks for Business name, Short description, Website, Phone and Logo (jpg or png, up to 5 MB); the name must be filled in; saved with all five they are told Profile saved, and My business is headed with the name and shows the logo, description, website and phone"
   - id: organiser-names-the-donor
     name: The organiser names the donor
-    done_when: "Putting up an item, the organiser picks the business under Donor business; the item's page says Donated by the business's name, linking to its public page, which is headed with the name and lists the item under Items they gave; Sponsors, in the top bar, lists the business"
+    done_when: "Putting up an item, the organiser picks the business under Donor business; the item's page says Donated by the business's name, linking to its public page, which is headed with the name and lists the item under Items they gave; Sponsors, on the auction's page, lists the business"
   - id: vendor-sees-their-items
     name: The vendor sees their items
-    done_when: "My business lists the item under Items given in your name with Current bid: $25; the vendor sees no Put up an item or Invite vendor; the address of the item form tells them Only administrators can access that page. and the address of the invitation form Only the organiser can invite vendors"
+    done_when: "My business lists the item under Items given in your name with Current bid: $25; on the auction's page the vendor sees no Put up an item, Invite vendor or Winners; the address of the item form tells them Only administrators can access that page. and the address of the invitation form Only the organiser can invite vendors"

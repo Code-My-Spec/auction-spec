@@ -15,12 +15,16 @@ let rivals: Page; // the second bidder's
 let organisers: Page;
 let item: auction.Item;
 let parent: accounts.Person, rival: accounts.Person;
+let fair: auction.Auction; // the auction this walk starts
+let organiser: accounts.Person, auctionName: string;
 
 test.beforeAll(async ({ browser }) => {
   page = await browser.newPage();
   rivals = await (await browser.newContext()).newPage();
   organisers = await (await browser.newContext()).newPage();
   const walk = newWalk();
+  organiser = { name: 'Olive Organiser', phone: '555-0100', email: walk.email('organiser') };
+  auctionName = walk.name('Spring fun fair');
   item = { title: walk.name('Weekend at the lake'), startingPrice: 40, increment: 5, value: 300, donor: 'The Whitlock family' };
   parent = { name: 'Pat Parent', phone: '555-0103', email: walk.email('parent') };
   rival = { name: 'Rae Rival', phone: '555-0104', email: walk.email('rival') };
@@ -29,11 +33,14 @@ test.beforeAll(async ({ browser }) => {
 test.afterEach(async ({}, info) => slide(page, info));
 
 test('finds-an-item', async () => {
-  await accounts.signsInAsOrganiser(organisers);
-  await auction.opensBidding(organisers);
-  await auction.putsUpAnItem(organisers, item);
+  fair = await auction.startsAnAuction(organisers, organiser, auctionName);
+  await auction.opensBidding(organisers, fair);
+  await auction.putsUpAnItem(organisers, fair, item);
 
-  await auction.opensTheItem(page, item.title);
+  // From the start page: the auction, then the item.
+  await auction.opensTheAuction(page, fair);
+  await auction.card(page, item.title).getByRole('link', { name: item.title }).click();
+  await auction.onTheItem(page, item.title);
   await page.getByRole('main').getByRole('link', { name: 'Sign up to bid' }).click();
   await expect(page.getByRole('heading', { name: 'Sign up to bid', level: 1 })).toBeVisible();
   await accounts.seesTheFormFields(page, ['Full name', 'Phone', 'Email', 'Password']);
@@ -45,7 +52,7 @@ test('signs-up-to-bid', async () => {
   await accounts.signedInAs(page, parent.email);
   await page.getByRole('banner').getByRole('link', { name: 'My bids', exact: true }).click();
   await accounts.told(page, 'You have not bid on anything yet.');
-  await auction.opensTheItem(page, item.title);
+  await auction.opensTheItem(page, fair, item.title);
   await expect(page.getByRole('main').getByRole('link', { name: 'Add a card to bid' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Place bid' })).toHaveCount(0);
 });
@@ -67,7 +74,7 @@ test('puts-a-card-on-file', async () => {
 });
 
 test('places-a-bid', async () => {
-  await auction.opensTheItem(page, item.title);
+  await auction.opensTheItem(page, fair, item.title);
   await auction.bids(page, 30);
   await accounts.told(page, 'Bid too low: the least you can bid is $40');
   await auction.bids(page, 40);
@@ -77,9 +84,9 @@ test('places-a-bid', async () => {
 });
 
 test('is-outbid', async () => {
-  await auction.opensTheItem(page, item.title); // and stays there, watching
+  await auction.opensTheItem(page, fair, item.title); // and stays there, watching
   await cards.signsUpWithACard(rivals, rival);
-  await auction.opensTheItem(rivals, item.title);
+  await auction.opensTheItem(rivals, fair, item.title);
   await auction.bids(rivals, 45);
   await accounts.told(rivals, 'Bid placed');
   // No reload: the page hears of it.
@@ -93,12 +100,12 @@ test('is-outbid', async () => {
 });
 
 test('bids-again-and-wins', async () => {
-  await auction.opensTheItem(page, item.title);
+  await auction.opensTheItem(page, fair, item.title);
   await auction.bids(page, 50);
   await accounts.told(page, 'Bid placed');
   await auction.myBidsSays(page, item.title, 50, 'Winning');
-  await auction.closesBidding(organisers);
-  await auction.opensTheItem(page, item.title);
+  await auction.closesBidding(organisers, fair);
+  await auction.opensTheItem(page, fair, item.title);
   await accounts.sees(page, 'Bidding has closed');
   await accounts.told(page, `Won by ${parent.email} for $50`);
   await auction.myBidsSays(page, item.title, 50, 'Won');

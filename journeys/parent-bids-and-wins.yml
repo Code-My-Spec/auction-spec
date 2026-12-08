@@ -3,7 +3,7 @@ title: "A parent finds an item, signs up, puts a card on file, bids, is outbid w
 stages:
   - id: finds-an-item
     name: Finds an item without signing in
-    done_when: "Not signed in, a parent sees the item on the start page and opens it; Sign up to bid takes them to Sign up to bid, which asks for Full name, Phone, Email and Password"
+    done_when: "Not signed in, a parent opens the auction from the start page, sees the item and opens it; Sign up to bid takes them to Sign up to bid, which asks for Full name, Phone, Email and Password"
   - id: signs-up-to-bid
     name: Signs up
     done_when: "They sign up and are told Account created successfully!; the top bar shows their email and My bids, which says You have not bid on anything yet.; the item's page offers Add a card to bid in place of the bid form"

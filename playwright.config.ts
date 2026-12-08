@@ -5,9 +5,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: false,
-  // One journey at a time: the app has one auction, and a journey that
-  // closes its bidding closes it for every other.
-  workers: 1,
+  // Stages of one journey run in order; journeys, each in its own auction, run side by side.
+  workers: 4,
   timeout: 60_000,
   // Long enough for a busy machine: a page that takes seconds is slow, not wrong.
   expect: { timeout: 20_000 },

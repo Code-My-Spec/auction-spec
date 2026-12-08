@@ -37,16 +37,6 @@ export function startsAfter(journey: string, id: string): Start | undefined {
 }
 
 /**
- * The organiser: the app is told this email is its organiser's
- * (ORGANISER_EMAIL), and the suite signs up and in as them.
- */
-export const organiser = {
-  name: 'Olive Organiser',
-  phone: '555-0100',
-  email: process.env.ORGANISER_EMAIL ?? 'organiser@auction-spec.example',
-};
-
-/**
  * Waits until the page can be used. A page may be shown before it is ready,
  * and what is typed or pressed before then can be lost; an app whose pages
  * are like that marks the body aria-busy until they are ready.

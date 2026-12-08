@@ -2,6 +2,7 @@
 import { expect, type Page } from '@playwright/test';
 import { mailedLink, settled } from '../world';
 import { password, type Person } from './accounts';
+import type { Auction } from './auction';
 
 export type Business = { name: string; description: string; website: string; phone: string };
 
@@ -9,9 +10,10 @@ const main = (page: Page) => page.getByRole('main');
 
 // --- What a person does ------------------------------------------------------
 
-/** From the top bar, the organiser invites `email` as a vendor. */
-export async function invitesAVendor(page: Page, email: string) {
-  await page.getByRole('banner').getByRole('link', { name: 'Invite vendor', exact: true }).click();
+/** From the auction's page, its organiser invites `email` as a vendor. */
+export async function invitesAVendor(page: Page, auction: Auction, email: string) {
+  await page.goto(auction.url);
+  await page.getByRole('main').getByRole('link', { name: 'Invite vendor', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Invite a vendor', level: 1 })).toBeVisible();
   await settled(page);
   await page.getByRole('textbox', { name: 'Email' }).fill(email);

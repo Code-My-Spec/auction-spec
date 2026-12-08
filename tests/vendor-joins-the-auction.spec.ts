@@ -16,11 +16,15 @@ let vendor: accounts.Person;
 let business: vendors.Business;
 let item: auction.Item;
 const links: Record<string, string> = {};
+let fair: auction.Auction; // the auction this walk starts
+let organiser: accounts.Person, auctionName: string;
 
 test.beforeAll(async ({ browser }) => {
   page = await browser.newPage();
   theirs = await (await browser.newContext()).newPage();
   const walk = newWalk();
+  organiser = { name: 'Olive Organiser', phone: '555-0100', email: walk.email('organiser') };
+  auctionName = walk.name('Spring fun fair');
   vendor = { name: 'Vera Vendor', phone: '555-0102', email: walk.email('vendor') };
   business = {
     name: walk.name('Larkspur Bakery'),
@@ -34,11 +38,11 @@ test.beforeAll(async ({ browser }) => {
 test.afterEach(async ({}, info) => slide(page, info));
 
 test('organiser-invites-the-vendor', async () => {
-  await accounts.signsInAsOrganiser(page);
-  await vendors.invitesAVendor(page, vendor.email);
+  fair = await auction.startsAnAuction(page, organiser, auctionName);
+  await vendors.invitesAVendor(page, fair, vendor.email);
   links.invite = page.url();
   await accounts.told(page, `Invitation sent to ${vendor.email}`);
-  expect(await mailSubjects(vendor.email, 1)).toEqual(["You're invited to the fun fair auction"]);
+  expect(await mailSubjects(vendor.email, 1)).toEqual([`You're invited to ${fair.name}`]);
 });
 
 test('vendor-accepts', async ({ browser }) => {
@@ -67,8 +71,13 @@ test('vendor-describes-the-business', async () => {
 });
 
 test('organiser-names-the-donor', async () => {
-  await auction.opensBidding(page);
-  await auction.putsUpAnItem(page, item);
+  await auction.opensBidding(page, fair);
+  await page.goto(fair.url);
+  await page.getByRole('main').getByRole('link', { name: 'Put up an item' }).click();
+  await expect(page.getByRole('heading', { name: 'Put up an item', level: 1 })).toBeVisible();
+  links.itemForm = page.url();
+  await auction.fillsInTheItem(page, item);
+  await auction.onTheItem(page, item.title);
   const donor = page.locator('#item-donor');
   await expect(donor).toContainText('Donated by');
   // The donor's name leads to the business's public page, which anyone can open.
@@ -76,7 +85,8 @@ test('organiser-names-the-donor', async () => {
   await vendors.seesTheBusiness(page, business);
   await expect(page.getByRole('heading', { name: 'Items they gave', level: 2 })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: item.title })).toBeVisible();
-  await page.getByRole('banner').getByRole('link', { name: 'Sponsors', exact: true }).click();
+  await page.goto(fair.url);
+  await page.getByRole('main').getByRole('link', { name: 'Sponsors', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Our sponsors', level: 1 })).toBeVisible();
   await expect(page.getByRole('main').getByRole('link', { name: business.name })).toBeVisible();
 });
@@ -86,10 +96,9 @@ test('vendor-sees-their-items', async () => {
   await expect(theirs.getByRole('heading', { name: 'Items given in your name', level: 2 })).toBeVisible();
   const given = theirs.getByRole('main').getByRole('listitem').filter({ hasText: item.title });
   await expect(given).toContainText('Current bid: $25');
-  await accounts.topBarOffers(theirs, ['My business'], ['Invite vendor', 'Winners']);
-  await theirs.goto('/');
-  await expect(theirs.getByRole('link', { name: 'Put up an item' })).toHaveCount(0);
-  await theirs.goto('/admin/items/new');
+  await auction.opensTheAuction(theirs, fair);
+  for (const name of ['Put up an item', 'Invite vendor', 'Winners']) await expect(theirs.getByRole('link', { name, exact: true })).toHaveCount(0);
+  await theirs.goto(links.itemForm);
   await accounts.told(theirs, 'Only administrators can access that page.');
   await theirs.goto(links.invite);
   await accounts.told(theirs, 'Only the organiser can invite vendors');

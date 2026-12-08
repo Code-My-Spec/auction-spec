@@ -17,9 +17,12 @@ let declineds: Page; // the bidder's whose card will be declined
 let wanted: auction.Item, alsoWanted: auction.Item, unwanted: auction.Item;
 let bidder: accounts.Person, declined: accounts.Person;
 const links: Record<string, string> = {};
+let fair: auction.Auction; // the auction this walk starts
+let organiser: accounts.Person, auctionName: string;
 
 const winners = async () => {
-  await page.getByRole('banner').getByRole('link', { name: 'Winners', exact: true }).click();
+  await page.goto(fair.url);
+  await page.getByRole('main').getByRole('link', { name: 'Winners', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Winners', level: 1 })).toBeVisible();
   await settled(page);
   return page.getByRole('main').getByRole('listitem');
@@ -30,6 +33,8 @@ test.beforeAll(async ({ browser }) => {
   theirs = await (await browser.newContext()).newPage();
   declineds = await (await browser.newContext()).newPage();
   const walk = newWalk();
+  organiser = { name: 'Olive Organiser', phone: '555-0100', email: walk.email('organiser') };
+  auctionName = walk.name('Spring fun fair');
   wanted = { title: walk.name('Front-row seats at the school play'), startingPrice: 60, donor: 'The drama club' };
   alsoWanted = { title: walk.name('A tray of lemon bars'), startingPrice: 20, donor: 'The bake sale' };
   unwanted = { title: walk.name('A jar of buttons'), startingPrice: 5, donor: 'Lost and found' };
@@ -40,15 +45,15 @@ test.beforeAll(async ({ browser }) => {
 test.afterEach(async ({}, info) => slide(page, info));
 
 test('bids-come-in', async () => {
-  await accounts.signsInAsOrganiser(page);
-  await auction.opensBidding(page);
-  for (const item of [wanted, alsoWanted, unwanted]) await auction.putsUpAnItem(page, item);
+  fair = await auction.startsAnAuction(page, organiser, auctionName);
+  await auction.opensBidding(page, fair);
+  for (const item of [wanted, alsoWanted, unwanted]) await auction.putsUpAnItem(page, fair, item);
   await cards.signsUpWithACard(theirs, bidder);
-  await auction.opensTheItem(theirs, wanted.title);
+  await auction.opensTheItem(theirs, fair, wanted.title);
   await auction.bids(theirs, 60);
   await accounts.told(theirs, 'Bid placed');
   await cards.signsUpWithACard(declineds, declined, cards.decliningCard);
-  await auction.opensTheItem(declineds, alsoWanted.title);
+  await auction.opensTheItem(declineds, fair, alsoWanted.title);
   await auction.bids(declineds, 20);
   await accounts.told(declineds, 'Bid placed');
   await winners();
@@ -58,9 +63,9 @@ test('bids-come-in', async () => {
 
 test('bidding-closes-on-time', async () => {
   test.setTimeout(120_000);
-  const at = await auction.setsBiddingToCloseSoon(page);
+  const at = await auction.setsBiddingToCloseSoon(page, fair);
   // A bidder has an item open, its bid form ready, as the time runs out.
-  await auction.opensTheItem(theirs, unwanted.title);
+  await auction.opensTheItem(theirs, fair, unwanted.title);
   await expect(theirs.getByRole('button', { name: 'Place bid' })).toBeVisible();
   // No reload: the organiser watches it close.
   await auction.seesBiddingClose(page, at);
@@ -68,10 +73,10 @@ test('bidding-closes-on-time', async () => {
   await auction.bids(theirs, 5);
   await expect(theirs.getByRole('alert').filter({ hasText: 'Bidding has closed' })).toBeVisible();
   // The highest bid at that moment won.
-  await page.goto('/');
+  await page.goto(fair.url);
   await expect(auction.card(page, wanted.title)).toContainText(`Won by ${bidder.email} for $60`);
   await expect(auction.card(page, unwanted.title)).toContainText('No bids');
-  await auction.opensTheItem(theirs, wanted.title);
+  await auction.opensTheItem(theirs, fair, wanted.title);
   await accounts.sees(theirs, 'Bidding has closed');
   await accounts.told(theirs, `Won by ${bidder.email} for $60`);
 });

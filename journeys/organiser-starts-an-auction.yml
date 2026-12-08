@@ -1,0 +1,18 @@
+slug: organiser-starts-an-auction
+title: "Someone starts an auction, which makes them its organiser, sets when its bidding closes and puts up an item that anyone can see and only its organisers can add"
+stages:
+  - id: starts-an-auction
+    name: Starts an auction
+    done_when: "A person signs up and, from Start an auction in the top bar, names an auction and presses Start auction; they are told Auction started and land on its page, headed with its name, which says No items yet. and offers them Put up an item, Invite vendor, Winners and Sponsors; the name must be filled in"
+  - id: sets-the-closing-time
+    name: Sets when bidding closes
+    done_when: "On the auction's page the organiser fills in Bidding closes at with a time next year and presses Set closing time; they are told Closing time set, and the page says Bidding closes with that time and how long is left"
+  - id: puts-up-an-item
+    name: Puts up an item
+    done_when: "Put up an item asks for Title, Description, Starting price ($), Minimum bid increment ($), Donor business, Donor (if not a business above), Value ($) and Photo (jpg or png, up to 5 MB); Put it up with no photo says Photo can't be blank; with a photo, a starting price of 40, an increment of 5, a value of 300 and a donor, they land on the item's page, which shows the photo, Starting bid: $40, Value: $300, Minimum bid increment: $5 and Graciously donated by: the donor"
+  - id: the-auction-is-public
+    name: The auction is public
+    done_when: "Someone not signed in finds the auction by its name on the start page and sees the item there with its photo, Starting bid, $40, Donated by its donor and Worth $300; its page shows the same, how long bidding has left and, where the bid form would be, Sign up to bid and Sign in"
+  - id: only-organisers-put-up-items
+    name: Only organisers put up items
+    done_when: "A person who signs up themselves is told Account created successfully!, sees no Put up an item on the auction, and opening the address of its form sends them to the start page saying Only administrators can access that page."

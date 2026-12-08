@@ -1,6 +1,6 @@
 // Signing up, signing in, and being told things.
 import { expect, type Page } from '@playwright/test';
-import { organiser, settled } from '../world';
+import { settled } from '../world';
 
 export type Person = { name: string; phone: string; email: string };
 export const password = 'a-long-spec-password';
@@ -38,19 +38,6 @@ export async function signsIn(page: Page, email: string) {
   await form.getByRole('textbox', { name: 'Email' }).fill(email);
   await form.getByRole('textbox', { name: 'Password' }).fill(password);
   await form.getByRole('button', { name: 'Sign in only this time' }).click();
-}
-
-/**
- * Signs in as the organiser: the one person the app was told is its
- * organiser (ORGANISER_EMAIL). The first walk against a database signs them
- * up; every later one signs them in.
- */
-export async function signsInAsOrganiser(page: Page) {
-  await signsIn(page, organiser.email);
-  const refused = page.getByText('Invalid email or password');
-  await expect(refused.or(page.getByText('Welcome back!')).first()).toBeVisible();
-  if (await refused.isVisible()) await signsUp(page, organiser);
-  await signedInAs(page, organiser.email);
 }
 
 // --- What they then see ------------------------------------------------------

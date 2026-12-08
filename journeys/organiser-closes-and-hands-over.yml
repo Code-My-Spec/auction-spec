@@ -3,10 +3,10 @@ title: "The organiser sets when bidding closes; when the time comes each item is
 stages:
   - id: bids-come-in
     name: Bids come in
-    done_when: "With bidding open and three items up, one bid on at $60 by a bidder with a good card, one at $20 by a bidder whose card will be declined, and one not bid on, the organiser's Winners page says The fair is still open."
+    done_when: "In an auction with bidding open and three items up, one bid on at $60 by a bidder with a good card, one at $20 by a bidder whose card will be declined, and one not bid on, the organiser's Winners page says The fair is still open."
   - id: bidding-closes-on-time
     name: Bidding closes on time
-    done_when: "The organiser sets the closing time to the coming minute and is told Closing time set; when that minute comes, without reloading, the page stops counting down and says Bidding closed; a bid made a moment later from a page opened before is refused with Bidding has closed; the first item is Won by its bidder's email for $60, on the start page and on its own, and the unwanted one says No bids"
+    done_when: "The organiser sets the closing time to the coming minute and is told Closing time set; when that minute comes, without reloading, the page stops counting down and says Bidding closed; a bid made a moment later from a page opened before is refused with Bidding has closed; the first item is Won by its bidder's email for $60, on the auction's page and on its own, and the unwanted one says No bids"
   - id: sees-who-paid
     name: Sees who paid
     done_when: "Winners lists the first item with its winner's full name, email, phone, $60 and paid, the second with its winner, $20 and card declined, the third with No bids, and says Total raised; anyone else opening its address is sent to the start page saying Only the organiser can see the winners"
