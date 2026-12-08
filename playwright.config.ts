@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:4100',
     trace: 'retain-on-failure',
+    // Fail on the thing not found, by name, not on the stage's clock running out.
+    actionTimeout: 20_000,
   },
   webServer: [
     {
