@@ -36,6 +36,7 @@ export async function opensMyBusiness(page: Page) {
 
 /** On the profile form: fills it in with a logo, and saves. */
 export async function fillsInTheProfile(page: Page, business: Business) {
+  await expect(page.getByRole('heading', { name: 'Business profile', level: 1 })).toBeVisible();
   await settled(page);
   await page.getByRole('textbox', { name: 'Business name' }).fill(business.name);
   await page.getByRole('textbox', { name: 'Short description' }).fill(business.description);

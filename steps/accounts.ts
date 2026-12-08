@@ -11,6 +11,7 @@ const banner = (page: Page) => page.getByRole('banner');
 
 /** On the sign-up page, however they came to it: fills it in and signs up, which signs them in. */
 export async function fillsInWhoTheyAre(page: Page, person: Person) {
+  await expect(page.getByRole('heading', { name: 'Sign up to bid', level: 1 })).toBeVisible();
   await settled(page);
   await page.getByRole('textbox', { name: 'Full name' }).fill(person.name);
   await page.getByRole('textbox', { name: 'Phone' }).fill(person.phone);
@@ -31,6 +32,7 @@ export async function signsUp(page: Page, person: Person) {
 export async function signsIn(page: Page, email: string) {
   await page.goto('/');
   await banner(page).getByRole('link', { name: 'Sign in', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in', level: 1 })).toBeVisible();
   await settled(page);
   const form = page.locator('form').filter({ has: page.getByRole('textbox', { name: 'Password' }) });
   await form.getByRole('textbox', { name: 'Email' }).fill(email);

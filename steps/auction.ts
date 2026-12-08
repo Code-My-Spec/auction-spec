@@ -46,6 +46,7 @@ export async function seesBiddingClose(page: Page, at: Date) {
 
 /** On the item form: fills it in, with a photo unless told otherwise, and puts it up. */
 export async function fillsInTheItem(page: Page, item: Item, { photo = true } = {}) {
+  await expect(page.getByRole('heading', { name: 'Put up an item', level: 1 })).toBeVisible();
   await settled(page);
   await page.getByRole('textbox', { name: 'Title' }).fill(item.title);
   await page.getByRole('textbox', { name: 'Description' }).fill(`${item.title}, given to the fair.`);
@@ -87,6 +88,9 @@ export async function onTheItem(page: Page, title: string) {
   await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
   await expect(main(page).getByRole('img', { name: title })).toBeVisible();
 }
+
+/** The item's line on My bids. */
+export const myBid = (page: Page, title: string) => main(page).getByRole('listitem').filter({ hasText: title });
 
 /** My bids, from the top bar, lists the item with `amount` and `status`. */
 export async function myBidsSays(page: Page, title: string, amount: number, status: 'Winning' | 'Outbid' | 'Won' | 'Lost') {

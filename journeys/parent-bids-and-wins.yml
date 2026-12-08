@@ -1,12 +1,15 @@
 slug: parent-bids-and-wins
-title: "A parent finds an item, signs up, bids, is outbid while watching, bids again and wins"
+title: "A parent finds an item, signs up, puts a card on file, bids, is outbid while watching, bids again, wins and has paid"
 stages:
   - id: finds-an-item
     name: Finds an item without signing in
     done_when: "Not signed in, a parent sees the item on the start page and opens it; Sign up to bid takes them to Sign up to bid, which asks for Full name, Phone, Email and Password"
   - id: signs-up-to-bid
     name: Signs up
-    done_when: "They sign up and are told Account created successfully!; the top bar shows their email and My bids, which says You have not bid on anything yet.; the item's page now has Your bid ($) and Place bid, and says The least you can bid is $40."
+    done_when: "They sign up and are told Account created successfully!; the top bar shows their email and My bids, which says You have not bid on anything yet.; the item's page offers Add a card to bid in place of the bid form"
+  - id: puts-a-card-on-file
+    name: Puts a card on file
+    done_when: "Add a card to bid opens Your card, which says You need a card on file to bid. It is charged only if you win, when bidding closes.; a card Square will not keep is refused with That card was not accepted. Try another one.; a good card says Card saved and returns them to the item, which now has Your bid ($) and Place bid and says The least you can bid is $40.; Card, in the top bar, shows Card on file: VISA ending in 5858"
   - id: places-a-bid
     name: Places a bid
     done_when: "A bid of 30 is refused with Bid too low: the least you can bid is $40; a bid of 40 says Bid placed and the item shows Highest bid: $40; My bids lists the item with $40 and Winning"
@@ -15,4 +18,4 @@ stages:
     done_when: "A second bidder bids 45; without reloading, the parent's open item page shows Highest bid: $45 and tells them You were outbid on the item, the highest bid is now $45.; a bid of 46 is refused with Bid too low: the least you can bid is $50; My bids says Outbid"
   - id: bids-again-and-wins
     name: Bids again and wins
-    done_when: "They bid 50 and My bids says Winning; the organiser sets the closing time to one that has passed; the item's page says Bidding has closed and Won by the parent's email for $50, and My bids says Won"
+    done_when: "They bid 50 and My bids says Winning; the organiser sets the closing time to one that has passed; the item's page says Bidding has closed and Won by the parent's email for $50, and My bids says Won and Paid"

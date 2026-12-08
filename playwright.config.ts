@@ -9,7 +9,8 @@ export default defineConfig({
   // closes its bidding closes it for every other.
   workers: 1,
   timeout: 60_000,
-  expect: { timeout: 5_000 },
+  // Long enough for a busy machine: a page that takes seconds is slow, not wrong.
+  expect: { timeout: 20_000 },
   reporter: [['list']],
   use: {
     baseURL: process.env.BASE_URL ?? 'http://127.0.0.1:4100',

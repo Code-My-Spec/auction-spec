@@ -1,6 +1,6 @@
 // Everything outside the app: who the people are, and their mailbox.
 import { execFileSync } from 'node:child_process';
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 const mailUrl = `http://127.0.0.1:${process.env.MAIL_HTTP_PORT ?? 2526}/mail`;
 
@@ -47,12 +47,13 @@ export const organiser = {
 };
 
 /**
- * Waits until the page has stopped loading. A page may be shown before it is
- * ready to be typed into, and what is typed before then can be lost: a
- * person would see it go and type again; a walk waits instead.
+ * Waits until the page can be used. A page may be shown before it is ready,
+ * and what is typed or pressed before then can be lost; an app whose pages
+ * are like that marks the body aria-busy until they are ready.
  */
-export async function settled(page: { waitForLoadState(state: 'networkidle'): Promise<void> }) {
-  await page.waitForLoadState('networkidle');
+export async function settled(page: Page) {
+  await page.waitForLoadState('load');
+  await expect(page.locator('body[aria-busy="true"]')).toHaveCount(0);
 }
 
 export type Mail = { to: string[]; subject: string; text: string };
